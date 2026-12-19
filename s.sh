@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tsubasa 协议服务端 管理菜单
-# https://github.com/bigcow666/tsuxray
+# https://github.com/xiaojuzi70/tsuxray
 set -u
 
 BIN=/usr/local/bin/tsubasa-tun
@@ -24,9 +24,9 @@ CC=0
 IDLE=""
 FAKETCP=0
 SCRIPT_VERSION=9.3
-SCRIPT_URL=https://raw.githubusercontent.com/bigcow666/tsuxray/main/s.sh
+SCRIPT_URL=https://raw.githubusercontent.com/xiaojuzi70/tsuxray/main/s.sh
 # 自更新走 GitHub API (缓存60秒), 不走 raw CDN (缓存300秒, 加时间戳也常拉旧版)
-SCRIPT_API_URL="https://api.github.com/repos/bigcow666/tsuxray/contents/s.sh?ref=main"
+SCRIPT_API_URL="https://api.github.com/repos/xiaojuzi70/tsuxray/contents/s.sh?ref=main"
 
 # ---------- 基础 ----------
 
@@ -182,7 +182,7 @@ download_bin() {
         arm64) sha=5830bc3b0133cf6a37af5fc59203ecd662f327bcab0ce3ed045e2187023a0565;;
     esac
     echo "下载 tsubasa $ver (linux-$arch, 本仓库固定版)..."
-    url="https://github.com/bigcow666/tsuxray/releases/download/$tag/tsubasa-$ver-linux-$arch.tar.gz"
+    url="https://github.com/xiaojuzi70/tsuxray/releases/download/$tag/tsubasa-$ver-linux-$arch.tar.gz"
     tmp=$(mktemp -d)
     if ! curl -fSL --max-time 120 -o "$tmp/t.tar.gz" "$url" || [ ! -s "$tmp/t.tar.gz" ]; then
         die "下载失败: $url"; rm -rf "$tmp"; return 1
@@ -582,7 +582,7 @@ menu() {
     while true; do
         echo
         echo "===== tsubasa 协议服务端 管理菜单 v$SCRIPT_VERSION ====="
-        echo "https://github.com/bigcow666/tsuxray"
+        echo "https://github.com/xiaojuzi70/tsuxray"
         if installed; then
             load_conf
             if [ -n "$MIGRATED" ]; then echo "状态: 已安装（旧版迁移），端口 $PORT"; else echo "状态: 已安装，端口 $PORT"; fi
